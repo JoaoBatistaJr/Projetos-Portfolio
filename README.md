@@ -1,69 +1,52 @@
-
 # Projetos Portfolio
 
-Este projeto foi desenvolvido para exibir os meus projetos utilizando a API do GitHub. O objetivo é listar meus repositórios de forma interativa, com cache de dados para evitar limitações de requisições da API pública do GitHub.
+Aplicação Next.js que lista repositórios públicos do GitHub e apresenta uma página de links com projetos selecionados.
 
-## Funcionalidades
+## Começar
 
-- Exibe uma lista de repositórios públicos do GitHub.
-- Armazena dados localmente em um arquivo JSON para cache.
-- Usa a API do GitHub para obter e atualizar os dados do portfólio.
-- Implementação em Next.js, com renderização de dados no front-end e back-end.
+```bash
+npm install
+npm run dev
+```
 
-## Tecnologias Utilizadas
+Abra <http://localhost:3000>. Para validar a versão de produção, use `npm run build` e `npm start`.
 
-- [Next.js](https://nextjs.org/) - Framework React para desenvolvimento full-stack.
-- [GitHub API](https://developer.github.com/v3/) - API pública do GitHub para acessar dados dos repositórios.
-- [PrismJS](https://prismjs.com/) - Para formatação de código no front-end.
-- [Node.js](https://nodejs.org/) - Ambiente de execução do JavaScript no back-end.
+## Rotas
 
-## Instalação
+- `/`: catálogo de repositórios, com busca e filtros por linguagem.
+- `/links`: apresentação, projetos em destaque e links sociais.
+- `/api/repos`: endpoint que consulta os repositórios públicos no GitHub.
 
-1. Clone o repositório:
+## Estrutura
 
-   ```bash
-   git clone https://github.com/seu-usuario/Projetos-Portfolio.git
-   cd Projetos-Portfolio
-   ```
+```text
+data/
+  links-content.js       Conteúdo editável da página /links
+  repos-snapshot.json    Snapshot local antigo; não é usado pela aplicação
+pages/
+  _app.js                Ponto de entrada compartilhado e estilos globais
+  index.js               Catálogo de repositórios (/)
+  links.js               Página de links (/links)
+  api/
+    repos.js             Endpoint da API (/api/repos)
+public/                  Arquivos estáticos servidos diretamente
+styles/
+  globals.css            Estilos globais e do catálogo
+  links.css              Estilos específicos da página /links
+```
 
-2. Instale as dependências:
+O diretório `.next/` é gerado pelo Next.js durante o build e está ignorado pelo Git; não edite nem versione seu conteúdo. A aplicação não tem configuração própria de internacionalização (`i18n`).
 
-   ```bash
-   npm install
-   ```
+## Atualizar o conteúdo de `/links`
 
-3. Inicie o servidor de desenvolvimento:
+Edite `data/links-content.js` para alterar o texto de apresentação, projetos em destaque, tecnologias, imagens e redes sociais. A estrutura e os componentes da página ficam em `pages/links.js`; os estilos, em `styles/links.css`.
 
-   ```bash
-   npm run dev
-   ```
+## Catálogo de repositórios
 
-4. Acesse o projeto em `http://localhost:3000`.
+A página inicial obtém os repositórios por meio de `/api/repos`. A resposta é armazenada em cache pelo Vercel por uma hora. Para alterar a interface, edite `pages/index.js` e `styles/globals.css`.
 
-## Estrutura do Projeto
+## Stack
 
-- **pages/**
-  - `index.js`: Página principal que exibe os projetos.
-  - `api/repos.js`: API para buscar os repositórios do GitHub e salvar em cache.
-- **public/**: Arquivos estáticos, como o `index.html`, `style.css` e `script.js`.
-- **.next/**: Diretório gerado pelo Next.js para armazenamento de arquivos de build.
-- **package.json**: Gerenciador de pacotes do projeto.
-
-## Como Atualizar os Projetos
-
-A API do GitHub tem um limite de requisições diárias para usuários não autenticados. Para evitar alcançar esse limite, os dados são armazenados em cache localmente em um arquivo JSON. Para atualizar os dados do portfólio, basta fazer uma requisição manual à API, e os dados serão atualizados automaticamente.
-
-## Licença
-
-Este projeto está licenciado sob a [MIT License](LICENSE).
-
-## Contato
-
-Se você tiver algum feedback ou dúvida, entre em contato comigo através das minhas redes abaixo ou abra um issue no repositório.
-
-<div>
-    <a href="https://www.linkedin.com/in/jbjunior03/" target="_blank"><img src="https://img.shields.io/badge/linkedin-%2300acee.svg?color=405DE6&style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-    <a href="mailto:joaob.dev@gmail.com"><img src="https://img.shields.io/badge/-Gmail-405DE6?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-    <a href="https://instagram.com/joaob.dev" target="_blank"><img src="https://img.shields.io/badge/instagram-%ff5851db.svg?color=405DE6&style=for-the-badge&logo=instagram&logoColor=white" /></a>
-</div>
-
+- Next.js 15
+- React 19
+- GitHub REST API
